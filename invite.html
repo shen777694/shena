@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHENA — You're invited</title>
+<!-- SHENA v45 (Worker D): invite landing page.
+     Upload target (parent/owner step, see docs/v45-hosting-google-steps.md):
+       Supabase Storage bucket "public-assets", object name "invite.html"
+       -> https://qnwygtoyfkrukoqnnptt.supabase.co/storage/v1/object/public/public-assets/invite.html
+     CAVEAT: Supabase serves .html from *.supabase.co as text/plain
+     (anti-phishing), so this file will NOT render from that URL; it
+     renders from any real static host (GitHub Pages / Netlify Drop /
+     Cloudflare Pages, all free). The per-user invite-<code>.svg pages
+     remain the working bucket-hosted landing until a static host is
+     chosen. This file is the ready-to-upload page for that host and
+     the canonical source of the landing behaviour.
+     Query params understood (all optional, combinable):
+       ?code=<invite code>   personal invite  -> novachat://add/<code>
+       ?group=<group id>     group invite     -> copy link, paste in app
+       ?call=<call-link id>  call link        -> copy link, paste in app
+       ?meeting=<code>       meeting          -> copy code, join in app
+     No external resources, no tracking, no data leaves the page. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #080A08; color: #fff; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { max-width: 420px; width: 100%; background: #111411;
+          border: 1px solid #1B1F1B; border-radius: 24px; padding: 32px 24px; text-align: center; }
+  .logo { width: 84px; height: 84px; border-radius: 24px; background: #C8FF32; color: #080A08;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 46px; font-weight: 800; margin: 0 auto 18px; }
+  h1 { font-size: 24px; margin-bottom: 10px; }
+  p { font-size: 15px; line-height: 1.55; color: #A5AAA5; margin-bottom: 12px; }
+  .code { background: #1B1F1B; border-radius: 12px; padding: 10px; font-size: 14px; color: #fff; word-break: break-all; }
+  .code b { letter-spacing: 2px; color: #C8FF32; }
+  .btn { display: block; width: 100%; background: #C8FF32; color: #080A08; border: none;
+         text-decoration: none; font-weight: 700; font-size: 17px; padding: 15px;
+         border-radius: 16px; margin: 18px 0 10px; cursor: pointer; }
+  .btn.ghost { background: transparent; color: #C8FF32; border: 1px solid #C8FF32; font-size: 15px; padding: 12px; }
+  .note { font-size: 13px; color: #A5AAA5; }
+  .steps { text-align: left; font-size: 14px; color: #A5AAA5; line-height: 1.6; margin: 12px 4px; padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">S</div>
+  <h1 id="title">You've been invited to SHENA</h1>
+  <p id="sub">Free messaging with end-to-end encrypted chats and real voice &amp; video calls — in Sinhala, English and 98 more languages.</p>
+  <p class="code" id="code-row" hidden><span id="code-label">Invite code:</span> <b id="code">—</b></p>
+  <a id="open" class="btn" href="novachat://add/">Open SHENA</a>
+  <button id="copy" class="btn ghost" type="button">Copy this invite link</button>
+  <ol class="steps" id="steps"></ol>
+  <p class="note" id="note">You need SHENA installed on your Android phone. If the button doesn't open the app, install SHENA first (ask your friend for the APK), then tap this link again.</p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var clean = function (v) { return String(v || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80); };
+  var code = clean(q.get('code'));
+  var group = clean(q.get('group'));
+  var call = clean(q.get('call'));
+  var meeting = clean(q.get('meeting'));
+  var title = document.getElementById('title');
+  var sub = document.getElementById('sub');
+  var open = document.getElementById('open');
+  var steps = document.getElementById('steps');
+  var codeRow = document.getElementById('code-row');
+  var codeEl = document.getElementById('code');
+  var codeLabel = document.getElementById('code-label');
+  function setSteps(list) {
+    steps.innerHTML = '';
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      steps.appendChild(li);
+    });
+  }
+  if (code) {
+    // Personal invite: novachat://add/<code> (AndroidManifest host "add",
+    // same handler as novachat://invite/<code>).
+    codeRow.hidden = false; codeEl.textContent = code;
+    open.href = 'novachat://add/' + encodeURIComponent(code);
+    setSteps([
+      'Tap “Open SHENA” — the app opens and remembers who invited you.',
+      'Create your free account (email + password, or Continue with Google).',
+      'Your friend is added so you can start chatting right away.'
+    ]);
+  } else if (group) {
+    title.textContent = 'Join a group on SHENA';
+    sub.textContent = 'You were invited to a SHENA group chat.';
+    open.href = 'novachat://add/';
+    open.textContent = 'Open SHENA';
+    setSteps([
+      'Tap “Copy this invite link”, then open SHENA and sign in.',
+      'Go to All features → Join group (or paste the link where SHENA asks for a group invite link).',
+      'Paste the link and tap Join group.'
+    ]);
+  } else if (call) {
+    title.textContent = 'Join a call on SHENA';
+    sub.textContent = 'You were invited to a SHENA voice/video call link.';
+    open.href = 'novachat://add/';
+    setSteps([
+      'Tap “Copy this invite link”, then open SHENA and sign in.',
+      'Open the call-link join screen in SHENA and paste the link.',
+      'Tap Join to enter the call.'
+    ]);
+  } else if (meeting) {
+    title.textContent = 'Join a SHENA meeting';
+    sub.textContent = 'You were invited to a SHENA meeting (up to 50 people).';
+    codeRow.hidden = false; codeLabel.textContent = 'Meeting code:'; codeEl.textContent = meeting;
+    open.href = 'novachat://add/';
+    setSteps([
+      'Open SHENA and sign in, then go to the Meeting tab.',
+      'Tap Join and type the meeting code above.',
+      'If the meeting has a password or waiting room, the host lets you in.'
+    ]);
+  } else {
+    setSteps([
+      'Tap “Open SHENA” if the app is already installed.',
+      'Otherwise install SHENA (ask your friend for the APK), then open this link again.',
+      'Create your free account and start chatting.'
+    ]);
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this;
+    var done = function () { btn.textContent = 'Link copied ✓'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done, function () { prompt('Copy this link:', location.href); });
+    } else {
+      prompt('Copy this link:', location.href);
+    }
+  });
+})();
+</script>
+</body>
+</html>

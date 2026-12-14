@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SHENA</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.65; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1c1c28; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8f0; background: #12101c; } h1, h2, h3 { color: #fff; } a { color: #9db4ff; } }
+  h1 { font-size: 1.9rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  .sub { color: #666; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid #ccc; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f2f2f7; }
+  @media (prefers-color-scheme: dark) { th { background: #26233a; } th, td { border-color: #444; } }
+  .note { background: #f4f1ff; border-left: 4px solid #7c3aed; padding: .8rem 1rem; border-radius: 0 8px 8px 0; }
+  @media (prefers-color-scheme: dark) { .note { background: #241d3d; } }
+  footer { margin-top: 3rem; color: #888; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — SHENA</h1>
+<p class="sub">Last updated: 14 December 2026 &nbsp;•&nbsp; Developer: Thasindu Nimsara &nbsp;•&nbsp; Contact: <a href="mailto:thasindunimsara@gmail.com">thasindunimsara@gmail.com</a></p>
+
+<p>SHENA is a private messaging app for Android (1-to-1 and group chats, voice and video calls, Status, meetings, channels and an optional AI assistant, in 100 languages). This policy explains what data SHENA collects, why, and what choices you have. We wrote it in plain language and only describe what the app actually does.</p>
+
+<h2>1. The short version</h2>
+<ul>
+  <li><strong>Your message text is end-to-end encrypted.</strong> Only you and the people you chat with can read it — not us, and not our server provider.</li>
+  <li><strong>We do not sell your data. We show no ads and run no third-party analytics or tracking SDKs.</strong></li>
+  <li><strong>Your account is identified by email or username.</strong> A phone number is optional — you can chat by @username without sharing a phone number.</li>
+  <li><strong>SHENA is free.</strong> There are no paid plans, no in-app purchases and no payment details are collected. The app runs only on free service tiers; if a free limit is reached, uploads may pause rather than switch to a paid service.</li>
+  <li><strong>Push notifications do not contain your message text.</strong> A push shows the sender's name and a generic “New message”.</li>
+  <li><strong>Optional AI features send only what you type to the AI provider you choose</strong> (your own Groq or Google Gemini key, stored on your device only, or the keyless Pollinations fallback).</li>
+  <li><strong>You can delete your account and all your data</strong> at any time in the app: Settings → Delete my account (type DELETE to confirm). You can also ask us by emailing <a href="mailto:thasindunimsara@gmail.com">thasindunimsara@gmail.com</a>.</li>
+</ul>
+
+<h2>2. What we collect and why</h2>
+<table>
+  <tr><th>Data</th><th>Why we need it</th></tr>
+  <tr><td><strong>Account:</strong> email address, display name, username, bio, profile photo or avatar colour</td><td>To create your account, sign you in (email + password, username + password, or Google sign-in if you choose it — Google then shares your name, email address and profile photo with SHENA, and nothing else), and show who you are to people you chat with. Email is also how we contact you about your account.</td></tr>
+  <tr><td><strong>Phone number (optional)</strong></td><td>Only if you add one — for example so contacts can find you, or to call you from the in-app dial pad. It is never required: username chat works without a phone number.</td></tr>
+  <tr><td><strong>Messages</strong> (text, replies, forwards, edits, reactions, stars, reminders)</td><td>To deliver your chats. Message text is end-to-end encrypted (see §3); the server stores only ciphertext it cannot read, plus the delivery metadata in §4.</td></tr>
+  <tr><td><strong>Photos, videos, voice messages, documents, stickers, GIFs</strong> you send</td><td>To deliver media in chats and Status. Files are stored in private cloud storage and delivered over HTTPS through short-lived signed links (valid about one hour) that are issued only to the people allowed to see that media — chat members, your chosen Status audience, or channel followers. Knowing an old file address is not enough to download it. Media sent in end-to-end encrypted chats is encrypted on your device before upload; other media (for example profile photos and Status) is encrypted in transit and at rest by our storage provider.</td></tr>
+  <tr><td><strong>Status updates</strong> (photo/video, caption, reactions)</td><td>To show your 24-hour Status to the audience you choose. Statuses expire automatically after 24 hours.</td></tr>
+  <tr><td><strong>Contacts</strong> (who you added, nicknames, notes, birthdays, labels, per-contact last-seen settings)</td><td>To run your contact list, favourites, and privacy choices. Contacts are people you add inside SHENA; the app does not upload your phone's address book.</td></tr>
+  <tr><td><strong>Location</strong> (only when you share it)</td><td>To send a location message or share live location in a chat. Location is sent only when you tap to share it, only to the people in that chat, and live sharing stops at the time limit you set or when you tap Stop. The optional SOS button sends your location only to the trusted contacts you chose; it does not contact emergency services.</td></tr>
+  <tr><td><strong>Presence</strong> (online / offline / typing, last seen)</td><td>To show your contacts whether you are online or typing, and when you were last seen — subject to the last-seen settings you choose.</td></tr>
+  <tr><td><strong>Calls</strong> (who called whom, audio/video, time, status: ringing / connected / missed / declined)</td><td>To place calls and show call history. Call audio and video go directly between devices (peer-to-peer WebRTC); we do not record calls. The signalling data needed to set a call up is stored only for the duration of the call setup.</td></tr>
+  <tr><td><strong>Groups, communities, channels, meetings, polls, events, call links</strong></td><td>To run group chats, communities, channels and their posts/followers, meetings (participants, chat, waiting room), polls and votes, group events, and shareable call links you create. Channel follower counts are public to signed-in users.</td></tr>
+  <tr><td><strong>Settings &amp; preferences</strong> (theme, language, read receipts, mute / archive / pin / folders, disappearing-message timers, app lock, per-chat settings)</td><td>To remember how you configured the app, on your account and your device.</td></tr>
+  <tr><td><strong>Devices &amp; sessions</strong> (device name, last active time, push-notification token, session identifier)</td><td>To show your signed-in devices, deliver push notifications, and let you sign a device out remotely.</td></tr>
+  <tr><td><strong>Reports &amp; blocks</strong></td><td>To let you block people and report abusive messages or accounts, and to let us act on reports.</td></tr>
+  <tr><td><strong>Scheduled &amp; auto-reply messages</strong></td><td>To send messages you scheduled, including recurring ones, and auto-replies you set up.</td></tr>
+  <tr><td><strong>Cloud backups</strong> (only if you turn them on)</td><td>To back up your chats to our cloud storage so you can restore them. Backups are off unless you enable them.</td></tr>
+</table>
+
+<h2>3. End-to-end encryption (E2EE)</h2>
+<p>When E2EE is on (the default for every conversation), message text is encrypted on your device before it is sent and decrypted only on the recipient's device:</p>
+<ul>
+  <li><strong>How:</strong> ECDH P-256 identity keys and AES-GCM-256 per-conversation keys, using the Web Crypto standard. Each conversation has its own key, wrapped for each participant.</li>
+  <li><strong>Your private keys never leave your device.</strong> They are stored only in your device's local storage. Only your public key is stored on the server, so other people can encrypt messages to you.</li>
+  <li><strong>What this means:</strong> neither we nor our server provider can read the text of your encrypted messages. Message edit history is also stored encrypted.</li>
+  <li><strong>What E2EE does not cover:</strong> profile/cover photos, Status media and channel posts are not end-to-end encrypted. Chat media in E2EE conversations is encrypted on-device before upload.</li>
+  <li>Metadata needed to deliver messages — who sent a message to whom and when — is visible to the server. If you lose your device or clear the app's data without a backup, encrypted messages cannot be recovered, because the keys were only on that device.</li>
+</ul>
+
+<h2>4. Data we share, and with whom</h2>
+<p>We do not sell personal data to anyone, and we do not share it for advertising. Data is shared only as needed to run the app:</p>
+<ul>
+  <li><strong>Supabase (our server &amp; storage provider)</strong> — hosts the SHENA backend (database and media storage) in Singapore. Supabase processes your account, message, media and call data on our behalf under its own privacy terms. Data is encrypted in transit (TLS/HTTPS) and at rest.</li>
+  <li><strong>AI providers — only when you use an AI feature, and only the text you send:</strong>
+    <ul>
+      <li><em>Groq</em>, <em>Google Gemini</em> or <em>OpenRouter</em> (free models only) — only if you enter your own free API key for Shena AI. Your key is stored on your device only and is sent only to the provider you chose, never to our server.</li>
+      <li><em>Pollinations</em> (keyless fallback) — used for Shena AI when you have no key, and for message translation and smart-reply suggestions. The text you ask to translate or summarise is sent to Pollinations' free text service.</li>
+      <li><em>Tenor / GIPHY</em> — GIF search fetches Tenor's public search page, or GIPHY if you enter your own free GIPHY key. Your search words are sent to that service.</li>
+    </ul>
+  </li>
+  <li><strong>Other people in your chats</strong> — the people you message, and members of groups you join, can see what you send them, your display name, profile photo, online status and last seen (subject to your privacy settings).</li>
+  <li><strong>Legal requests</strong> — we will disclose data only if required by law, and only to the extent required.</li>
+</ul>
+<p>We do not use third-party analytics, advertising networks, or tracking SDKs.</p>
+<ul>
+  <li><strong>Firebase Cloud Messaging (Google)</strong> — used only to deliver push notifications (for example “new message”) to your phone. Google receives a device push token, the sender's display name and a generic “New message” body. Your message text is never included in a push notification.</li>
+  <li><strong>Second storage project (overflow)</strong> — if our main storage fills up, new media may be stored in a second Supabase project run by us, under the same rules as §2/§5.</li>
+  <li><strong>Call relay (TURN), only if configured</strong> — calls are peer-to-peer by default. If a TURN relay is set up in Settings, call audio/video passes through that relay server (encrypted by WebRTC) so calls can connect on strict networks.</li>
+  <li><strong>AI image generation</strong> — image prompts are sent to Pollinations and the prompt text appears in the image URL, so do not put private information in image prompts. In group chats, Shena AI reads the last few group messages for context and sends them to the AI provider you chose. Voice questions may be transcribed by Groq or Google Gemini using your own free key, if you added one.</li>
+  <li><strong>Crash/support reports</strong> — if the app crashes or you send a support report, we store the error message, app version and your account id so we can fix the problem. Message content is not included.</li>
+</ul>
+
+<h2>5. Where your data is stored</h2>
+<p>Your account and chat data is stored on Supabase servers in Singapore. Your encryption keys, AI provider keys, app-lock PIN, and some settings are stored only on your device. If you use cloud backup, backup files are stored in the same Supabase storage.</p>
+
+<h2>6. How long we keep data</h2>
+<ul>
+  <li><strong>Messages:</strong> kept until you or the other participants delete them, or until a disappearing-message timer or self-destruct setting removes them. "Delete for everyone" clears the message for all participants, with no time limit.</li>
+  <li><strong>Status updates:</strong> deleted automatically after 24 hours.</li>
+  <li><strong>View-once media:</strong> removed after it has been viewed once.</li>
+  <li><strong>Call records:</strong> call history entries are kept until you delete them; the signalling data used to set up a call is short-lived.</li>
+  <li><strong>Account data:</strong> kept while your account exists. When your account is deleted (see §7), your profile, contacts, messages, media, settings and backups are deleted.</li>
+  <li><strong>Reports:</strong> kept while a report is being reviewed and for a reasonable period afterwards to prevent repeat abuse.</li>
+</ul>
+
+<h2>7. Deleting your account and your rights</h2>
+<p><strong>Account deletion:</strong> delete your account and all data associated with it in the app: Settings → Delete my account, then type DELETE to confirm. This deletes your profile, contacts, messages, media, call history, settings and backups. You can also ask by email: email <a href="mailto:thasindunimsara@gmail.com">thasindunimsara@gmail.com</a> from the email address on your account with the subject "Delete my SHENA account". We will delete your profile, contacts, messages, media, call history, settings and backups, and confirm by email when it is done.</p>
+<p>You can also, at any time:</p>
+<ul>
+  <li>Delete individual messages, chats, media and statuses inside the app.</li>
+  <li>Block users and report abusive content.</li>
+  <li>Change your display name, username, bio, profile photo, language and privacy settings (last seen, read receipts, Status audience, online status).</li>
+  <li>Turn off cloud backup, or delete a backup.</li>
+  <li>Ask us for a copy of the personal data we hold about you, or ask us to correct it, by emailing the address above.</li>
+</ul>
+
+<h2>8. Children's privacy</h2>
+<p>SHENA is not directed at children under 13, and we do not knowingly collect personal data from children under 13. SHENA is a messaging app where users can receive messages from other users, so parents and guardians should supervise younger users. If you believe a child under 13 has created an account, contact us at <a href="mailto:thasindunimsara@gmail.com">thasindunimsara@gmail.com</a> and we will delete the account.</p>
+
+<h2>9. Safety in chats</h2>
+<p>SHENA lets anyone message anyone by username, so you may receive messages from people you do not know. Use block and report for unwanted contact, and never share passwords, bank details or one-time codes with anyone in a chat. We review reports and may warn, restrict or suspend accounts that harass, spam or abuse others.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>If we change this policy in a way that affects what data we collect or how we use it, we will update the date at the top of this page and, where the change is significant, tell you in the app. Continued use of SHENA after a change means you accept the updated policy.</p>
+
+<h2>11. Contact us</h2>
+<p>Developer: Thasindu Nimsara<br>
+Email: <a href="mailto:thasindunimsara@gmail.com">thasindunimsara@gmail.com</a><br>
+App: SHENA — package <code>com.novachat</code></p>
+
+<div class="note"><strong>Honesty note:</strong> this policy describes SHENA as built (version 44/45, December 2026). Message text is end-to-end encrypted as described in §3; profile/Status/channel media, call metadata and delivery metadata are not end-to-end encrypted, although chat media in encrypted chats is encrypted before upload and stored media is private behind signed links. We will update this page if the app's data handling changes.</div>
+
+<footer>© 2026 Thasindu Nimsara — SHENA Privacy Policy.</footer>
+</body>
+</html>
